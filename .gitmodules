@@ -1,0 +1,3 @@
+[submodule "docs/agents/general"]
+	path = docs/agents/general
+	url = git@github.com:fregmented/general_instruction.git
