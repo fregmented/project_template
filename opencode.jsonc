@@ -1,0 +1,515 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "serena": {
+        "type": "local",
+        "codemode": false,
+        "command": [
+          "serena",
+          "start-mcp-server",
+          "--context",
+          "ide",
+          "--project-from-cwd"
+        ],
+        "cwd": "."
+      }
+    },
+    "playwright": {
+      "type": "local",
+      "codemode": false,
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "cwd": "."
+    },
+    "git": {
+      "type": "local",
+      "codemode": false,
+      "command": [
+        "npx",
+        "-y",
+        "@cyanheads/git-mcp-server"
+      ],
+      "cwd": "."
+    }
+  },
+  "permissions": [
+    // 기본 권한
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    // 외부 디렉터리 접근 제한
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    // Git MCP 기본 정책
+    // 향후 추가되는 미등록 도구도 기본 차단
+    {
+      "action": "git_*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    // Git MCP: 읽기 전용 조회
+    {
+      "action": "git_git_status",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "git_git_diff",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "git_git_log",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "git_git_show",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "git_git_blame",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "git_git_reflog",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "git_git_changelog_analyze",
+      "resource": "*",
+      "effect": "allow"
+    },
+    // Git MCP: 일반적인 개발 작업
+    {
+      "action": "git_git_add",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "git_git_commit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "git_git_fetch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    // Git MCP: 저장소 및 작업 디렉터리 관리
+    {
+      "action": "git_git_set_working_dir",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_init",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_clone",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_worktree",
+      "resource": "*",
+      "effect": "ask"
+    },
+    // Git MCP: 브랜치 및 태그 관리
+    {
+      "action": "git_git_branch",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_switch",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_checkout",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_tag",
+      "resource": "*",
+      "effect": "ask"
+    },
+    // Git MCP: 이력 및 작업 상태 변경
+    {
+      "action": "git_git_merge",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_cherry_pick",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_revert",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_restore",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_stash",
+      "resource": "*",
+      "effect": "ask"
+    },
+    // Git MCP: 원격 저장소 동기화
+    {
+      "action": "git_git_pull",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "git_git_push",
+      "resource": "*",
+      "effect": "ask"
+    },
+    // Git MCP: 파괴적 작업 및 원격 저장소 설정 변경 차단
+    {
+      "action": "git_git_reset",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "git_git_clean",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "git_git_rebase",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "git_git_remote",
+      "resource": "*",
+      "effect": "deny"
+    },
+    // Git MCP: 자체 워크플로 지침 주입 차단
+    {
+      "action": "git_git_wrapup_instructions",
+      "resource": "*",
+      "effect": "deny"
+    },
+    // Git CLI 직접 호출 차단
+    // Git MCP 권한 정책 우회 방지
+    {
+      "action": "shell",
+      "resource": "git *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git.exe *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*/git *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*/git.exe *",
+      "effect": "deny"
+    },
+    // Submodule 관련 Git 명령은 사용자 확인 후 허용
+    {
+      "action": "shell",
+      "resource": "git submodule *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git.exe submodule *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*/git submodule *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*/git.exe submodule *",
+      "effect": "ask"
+    },
+    // 읽기 전용 코드 검색 및 파일 목록 조회
+    {
+      "action": "shell",
+      "resource": "rg *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "fd *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "find *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dir *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tree *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Select-String *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-ChildItem *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "where *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "which *",
+      "effect": "allow"
+    },
+    // 검색 도구의 외부 명령 실행 및 삭제 제한
+    {
+      "action": "shell",
+      "resource": "find *-exec*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "find *-ok*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "find *-delete*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "fd *-x*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "fd *-X*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "fd *--exec*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "rg *--pre*",
+      "effect": "ask"
+    },
+    // GitHub CLI: PR 생성 정책
+    {
+      "action": "shell",
+      "resource": "gh pr create*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "gh pr create *--base develop",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh pr create *--base develop *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh pr create *--base main*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "gh pr create *--base master*",
+      "effect": "deny"
+    },
+    // 파괴적 시스템 명령 차단
+    {
+      "action": "shell",
+      "resource": "diskpart*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "format.com*",
+      "effect": "deny"
+    },
+    // 비활성화 도구
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    // .env 읽기 차단
+    {
+      "action": "read",
+      "resource": "*.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env*",
+      "effect": "deny"
+    },
+    // .env.example 예외
+    {
+      "action": "read",
+      "resource": "*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env.example",
+      "effect": "allow"
+    },
+    // 셸을 통한 .env 접근 차단
+    {
+      "action": "shell",
+      "resource": "cat *.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "type *.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-Content *.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rg *.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "grep *.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Select-String *.env*",
+      "effect": "deny"
+    },
+    // 환경변수 직접 조회 차단
+    {
+      "action": "shell",
+      "resource": "printenv*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "env *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ls env:*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "dir env:*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-ChildItem env:*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Get-Item env:*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*$env:*",
+      "effect": "deny"
+    }
+  ]
+}
